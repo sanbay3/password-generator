@@ -125,18 +125,8 @@ function updateStrength(password) {
     // UI更新
     strengthFill.className = `strength-fill ${strengthClass}`;
     strengthText.textContent = strengthLabel;
-    strengthText.style.color = getStrengthColor(strengthClass);
-}
-
-// 強度に応じた色を取得
-function getStrengthColor(strengthClass) {
-    const colors = {
-        'weak': '#ef4444',
-        'medium': '#f59e0b',
-        'strong': '#10b981',
-        'very-strong': '#3b82f6'
-    };
-    return colors[strengthClass] || '#94a3b8';
+    // 文字色もバーと同じく className で切り替え、色は style.css で管理する
+    strengthText.className = `strength-text ${strengthClass}`;
 }
 
 // コピー機能
@@ -171,14 +161,10 @@ copyBtn.addEventListener('click', () => {
 // 通知表示関数
 function showNotification(message, type = 'success') {
     notification.textContent = message;
+    // 色は style.css の .notification（成功）/ .notification.error（エラー）で決める。
+    // JS では className を切り替えるだけにして、色の指定を CSS の1か所にまとめる。
     notification.className = `notification ${type}`;
-    
-    if (type === 'error') {
-        notification.style.background = '#ef4444';
-    } else {
-        notification.style.background = '#10b981';
-    }
-    
+
     notification.classList.add('show');
     
     setTimeout(() => {
